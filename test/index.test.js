@@ -115,7 +115,8 @@ describe('Indexer event processing', () => {
         const order = ctx.indexer.dispatcher.graph.getOrder(1n)
         expect(order.price).toBe(4n * 10n ** 18n)
         expect(order.amount).toBe(900n)
-        expect(order.quote).toBe(1000n)
+        //the updated order starts unfilled
+        expect(order.quote).toBe(900n)
         expect((await ctx.historyStorage.loadActiveOrders({limit: 10})).map(o => o.id)).toEqual([2n, 1n])
     })
 

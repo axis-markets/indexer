@@ -1,6 +1,6 @@
 {
   "name": "@axis-markets/indexer",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "Service that scans AXIS events and maintains current orderbook state in memory",
   "main": "src/index.js",
   "author": "team@stellar.expert",
@@ -12,10 +12,10 @@
     "start": "node src/index.js"
   },
   "dependencies": {
-    "@stellar/stellar-sdk": "17.2.1",
-    "body-parser": "2.3.0",
+    "@stellar/stellar-sdk": "17.4.0",
+    "body-parser": "2.4.0",
     "cors": "2.8.6",
-    "express": "5.2.1"
+    "express": "5.3.0"
   },
   "devDependencies": {
     "jest": "30.5.2"

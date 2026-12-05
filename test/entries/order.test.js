@@ -130,6 +130,36 @@ describe('Order.applyMod', () => {
         expect(order.updated).toBe(1_700_000_100)
     })
 
+    test('a new amount restarts the fill progress from it', () => {
+        const order = makeOrder({price: 10n, amount: 100n, quote: 100n})
+        order.applyFill(40n, 1_700_000_050)
+        order.applyMod(10n, 50n, 0, 1_700_000_100)
+        expect(order.quote).toBe(50n)
+        expect(order.amount).toBe(50n)
+    })
+
+    test('a new price restarts the fill progress from the amount left', () => {
+        const order = makeOrder({price: 10n, amount: 100n, quote: 100n})
+        order.applyFill(40n, 1_700_000_050)
+        order.applyMod(12n, 40n, 0, 1_700_000_100)
+        expect(order.quote).toBe(40n)
+    })
+
+    test('a new expiration alone keeps the fill progress', () => {
+        const order = makeOrder({price: 10n, amount: 100n, quote: 100n, expires: 1_700_010_000})
+        order.applyFill(40n, 1_700_000_050)
+        order.applyMod(10n, 40n, 1_700_050_000, 1_700_000_100)
+        expect(order.quote).toBe(100n)
+        expect(order.expires).toBe(1_700_050_000)
+    })
+
+    test('a removal keeps the fill progress', () => {
+        const order = makeOrder({price: 10n, amount: 100n, quote: 100n})
+        order.applyFill(40n, 1_700_000_050)
+        order.applyMod(10n, 0n, 0, 1_700_000_100)
+        expect(order.quote).toBe(100n)
+    })
+
     test('isExpired compares a set expiration with the current time', () => {
         expect(makeOrder({expires: 0}).isExpired(2_000_000_000)).toBe(false)
         expect(makeOrder({expires: 1_700_000_000}).isExpired(1_699_999_999)).toBe(false)

@@ -107,6 +107,9 @@ class Order {
             this.status = Order.ORDER_STATUS.CANCELED
             return
         }
+        if (price !== this.price || amount !== this.amount) {
+            this.quote = amount
+        }
         this.status = Order.ORDER_STATUS.ACTIVE
         this.price = price
         this.amount = amount
